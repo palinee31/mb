@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'dev.flutter.flutter-gradle-plugin'
+    id 'com.google.gms.google-services'  // ✅ เพิ่ม Google Services ที่นี่
+}
+
+android {
+    namespace "com.example.project"
+    compileSdkVersion 34
+    ndkVersion flutter.ndkVersion
+
+    defaultConfig {
+        applicationId "com.example.project"
+        minSdkVersion 21
+        targetSdkVersion 30
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+dependencies {
+    // ✅ เพิ่ม Firebase BoM
+    implementation platform('com.google.firebase:firebase-bom:33.10.0')
+
+    // ✅ เพิ่ม Firebase Analytics หรือ Firebase ที่ต้องการ
+    implementation 'com.google.firebase:firebase-analytics'
+
+    // ✅ เพิ่ม Firebase Authentication (ถ้าต้องการ)
+    implementation 'com.google.firebase:firebase-auth'
+
+    // ✅ เพิ่ม Firebase Firestore (ถ้าต้องการ)
+    implementation 'com.google.firebase:firebase-firestore'
+}
